@@ -1,6 +1,7 @@
 package org.tauasa.apps.adsb.ui;
 
 import javafx.animation.AnimationTimer;
+import javafx.collections.transformation.SortedList;
 import javafx.css.PseudoClass;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -213,6 +214,12 @@ public final class AdsbApp extends Application {
     }
 
     private void wireSelection() {
+        // Show the tracker's aircraft through a sorted view so column sorting
+        // reorders only the table, never the tracker's own list.
+        SortedList<Aircraft> sorted = new SortedList<>(tracker.aircraft());
+        sorted.comparatorProperty().bind(table.comparatorProperty());
+        table.setItems(sorted);
+
         table.getSelectionModel().selectedItemProperty().addListener(
                 (observable, was, is) -> display.selectedProperty().set(is));
         display.selectedProperty().addListener((observable, was, is) -> {
