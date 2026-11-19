@@ -138,7 +138,7 @@ public final class SituationDisplay extends Pane {
         g.setFont(labelFont);
         for (int step = 1; step <= RING_COUNT; step++) {
             double r = radius * step / RING_COUNT;
-            g.setStroke(step == RING_COUNT ? Palette.RULE : Palette.GRID);
+            g.setStroke(step == RING_COUNT ? Palette.RING_OUTER : Palette.RING);
             g.strokeOval(cx - r, cy - r, r * 2, r * 2);
             g.setFill(Palette.DIM);
             g.fillText(String.valueOf(Math.round(rangeNm.get() * step / RING_COUNT)), cx + 4, cy - r - 3);
@@ -155,7 +155,7 @@ public final class SituationDisplay extends Pane {
             double angle = Math.toRadians(degrees);
             boolean major = degrees % 30 == 0;
             double inner = radius - (major ? 9.0 : 5.0);
-            g.setStroke(major ? Palette.RULE : Palette.GRID);
+            g.setStroke(major ? Palette.RING_OUTER : Palette.RING);
             g.strokeLine(
                     cx + Math.sin(angle) * inner,
                     cy - Math.cos(angle) * inner,
@@ -178,7 +178,7 @@ public final class SituationDisplay extends Pane {
         if (target.trail().size() < 2) {
             return;
         }
-        g.setStroke(Palette.TRAIL.deriveColor(0, 1, 1, 0.45));
+        g.setStroke(Palette.TRAIL.deriveColor(0, 1, 1, 0.7));
         g.setLineWidth(1.0);
         double previousX = 0;
         double previousY = 0;
@@ -208,7 +208,7 @@ public final class SituationDisplay extends Pane {
         if (track != null && speed != null && speed > 0) {
             double angle = Math.toRadians(track);
             double leaderNm = speed / 60.0;
-            g.setStroke(tint.deriveColor(0, 1, 1, 0.55));
+            g.setStroke(tint.deriveColor(0, 1, 1, 0.8));
             g.setLineWidth(1.0);
             g.strokeLine(x, y,
                     x + Math.sin(angle) * leaderNm * pixelsPerNm,
@@ -220,13 +220,13 @@ public final class SituationDisplay extends Pane {
         if (track != null) {
             drawChevron(g, x, y, track);
         } else {
-            g.fillOval(x - 2.5, y - 2.5, 5, 5);
+            g.fillOval(x - 3, y - 3, 6, 6);
         }
 
         if (isSelected) {
             g.setStroke(Palette.AMBER);
             g.setLineWidth(1.2);
-            g.strokeOval(x - 11, y - 11, 22, 22);
+            g.strokeOval(x - 13, y - 13, 26, 26);
         }
 
         drawDataBlock(g, target, x, y, tint, isSelected);
@@ -234,8 +234,8 @@ public final class SituationDisplay extends Pane {
 
     private void drawChevron(GraphicsContext g, double x, double y, double headingDegrees) {
         double angle = Math.toRadians(headingDegrees);
-        double nose = 7.0;
-        double tail = 4.5;
+        double nose = 9.0;
+        double tail = 5.5;
         double spread = Math.toRadians(140.0);
         double[] xs = {
                 x + Math.sin(angle) * nose,
@@ -253,8 +253,8 @@ public final class SituationDisplay extends Pane {
     private void drawDataBlock(GraphicsContext g, Aircraft target, double x, double y,
                                Color tint, boolean isSelected) {
         g.setFont(dataFont);
-        g.setFill(isSelected ? Palette.AMBER : tint.deriveColor(0, 1, 1, 0.9));
-        g.fillText(target.label(), x + 10, y - 4);
+        g.setFill(isSelected ? Palette.AMBER : tint);
+        g.fillText(target.label(), x + 12, y - 4);
 
         Integer altitude = target.altitudeFeetProperty().get();
         Integer speed = target.groundSpeedKnotsProperty().get();
@@ -270,6 +270,6 @@ public final class SituationDisplay extends Pane {
         }
 
         g.setFill(Palette.DIM);
-        g.fillText(flightLevel + arrow + " " + groundSpeed, x + 10, y + 7);
+        g.fillText(flightLevel + arrow + " " + groundSpeed, x + 12, y + 7);
     }
 }

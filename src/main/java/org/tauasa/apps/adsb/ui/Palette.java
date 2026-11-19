@@ -11,16 +11,17 @@ public final class Palette {
 
     public static final Color INK = Color.web("#0C1016");
     public static final Color PANEL = Color.web("#141A22");
-    public static final Color RULE = Color.web("#232D3A");
-    public static final Color GRID = Color.web("#1D2733");
+    /** Range rings and compass ticks: bright enough to hold contrast against INK. */
+    public static final Color RING = Color.web("#4D6580");
+    public static final Color RING_OUTER = Color.web("#6F8BAA");
     public static final Color TEXT = Color.web("#DCE3EC");
-    public static final Color DIM = Color.web("#8A97A5");
+    public static final Color DIM = Color.web("#B4C0CD");
     public static final Color AMBER = Color.web("#F0A93B");
-    public static final Color TRAIL = Color.web("#4E9DB8");
+    public static final Color TRAIL = Color.web("#6CC3E0");
     public static final Color ALERT = Color.web("#D9553B");
 
-    private static final Color LOW_ALTITUDE = Color.web("#F0A93B");
-    private static final Color HIGH_ALTITUDE = Color.web("#D8E4EE");
+    private static final Color LOW_ALTITUDE = Color.web("#FFBE55");
+    private static final Color HIGH_ALTITUDE = Color.web("#F2F8FC");
 
     private Palette() {
     }
