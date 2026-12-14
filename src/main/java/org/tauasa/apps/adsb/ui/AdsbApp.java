@@ -189,7 +189,7 @@ public final class AdsbApp extends Application {
 
     private void buildControls() {
         sourceChoice.getItems().addAll(SourceKind.values());
-        sourceChoice.setValue(SourceKind.TCP);
+        sourceChoice.setValue(SourceKind.SIMULATED);
 
         rangeChoice.getItems().addAll(20, 60, 120, 250);
         rangeChoice.setValue(120);
