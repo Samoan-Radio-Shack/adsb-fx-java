@@ -42,6 +42,11 @@ final class AboutDialog {
         link.setTooltip(new Tooltip(AppInfo.REPO_URL));
         link.setOnAction(e -> hostServices.showDocument(AppInfo.REPO_URL));
 
+        Hyperlink copyright = new Hyperlink(AppInfo.COPYRIGHT);
+        copyright.getStyleClass().add("about-link");
+        copyright.setTooltip(new Tooltip(AppInfo.AUTHOR_URL));
+        copyright.setOnAction(e -> hostServices.showDocument(AppInfo.AUTHOR_URL));
+
         Button close = new Button("Close");
         close.setDefaultButton(true);
         close.setCancelButton(true);   // Esc closes it too
@@ -53,7 +58,7 @@ final class AboutDialog {
                 styled(new Label("Version " + AppInfo.VERSION), "about-version"),
                 styled(new Label(AppInfo.DESCRIPTION), "about-text"),
                 styled(new Label(AppInfo.LICENSE), "about-text"),
-                styled(new Label(AppInfo.COPYRIGHT), "about-text"),
+                copyright,
                 link,
                 close);
         root.getStyleClass().add("about-pane");

@@ -10,6 +10,7 @@ final class AppInfo {
     static final String DESCRIPTION = "1090 MHz ADS-B receiver";
     static final String LICENSE = "MIT License";
     static final String COPYRIGHT = "\u00A9 2026 Tauasa Timoteo";
+    static final String AUTHOR_URL = "https://tauasa.org/";
     static final String REPO_URL = "https://github.com/Samoan-Radio-Shack/adsb-fx-java";
     static final String VERSION = loadVersion();
 
