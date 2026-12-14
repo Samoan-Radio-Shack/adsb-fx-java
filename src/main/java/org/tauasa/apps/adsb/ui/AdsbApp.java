@@ -12,6 +12,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -99,7 +102,7 @@ public final class AdsbApp extends Application {
 
         BorderPane root = new BorderPane();
         root.getStyleClass().add("root-pane");
-        root.setTop(new VBox(header(), controlBar()));
+        root.setTop(new VBox(menuBar(stage), header(), controlBar()));
         root.setCenter(centreSplit());
         root.setBottom(statusBar());
 
@@ -107,7 +110,8 @@ public final class AdsbApp extends Application {
         scene.getStylesheets().add(
                 AdsbApp.class.getResource("/org/tauasa/apps/adsb/adsb.css").toExternalForm());
 
-        stage.setTitle("adsb-fx");
+        stage.setTitle(AppInfo.NAME);
+        AppIcon.apply(stage);
         stage.setScene(scene);
         stage.show();
 
@@ -115,6 +119,15 @@ public final class AdsbApp extends Application {
     }
 
     // ---------------------------------------------------------------- layout
+
+    /** File > Exit and Help > About, inside the window on every platform, macOS included. */
+    private MenuBar menuBar(Stage stage) {
+        MenuItem exit = new MenuItem("Exit");
+        exit.setOnAction(e -> Platform.exit());
+        MenuItem about = new MenuItem("About");
+        about.setOnAction(e -> AboutDialog.show(stage, getHostServices()));
+        return new MenuBar(new Menu("File", null, exit), new Menu("Help", null, about));
+    }
 
     private Region header() {
         Label title = new Label("ADS-B RECEIVER");
