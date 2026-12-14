@@ -9,6 +9,17 @@ shows the traffic as a live table plus a plan position display.
 
 ## Running it
 
+The simplest way:
+
+```bash
+./run.sh              # macOS / Linux: build if needed, then start
+./run.sh --rebuild    # clean rebuild first
+run.bat               # Windows (run.bat --rebuild works too)
+```
+
+Both need a JDK 21 and Maven, and run `mvn javafx:run` for you. To drive Maven
+directly:
+
 ```bash
 mvn javafx:run
 ```
@@ -127,3 +138,7 @@ callsign, altitude, both CPR paths and velocity against known values.
 implausible fixes, and staleness pruning — none of which need a running FX
 toolkit. `SimulatedSourceTest` round-trips the simulator's encoder through the
 decoder.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

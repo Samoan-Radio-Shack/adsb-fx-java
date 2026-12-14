@@ -7,7 +7,7 @@
 
   <groupId>org.tauasa.apps</groupId>
   <artifactId>adsb-fx-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <packaging>jar</packaging>
 
   <name>adsb-fx</name>
@@ -37,6 +37,23 @@
   </dependencies>
 
   <build>
+    <resources>
+      <!-- Write the version into app.properties, where the About dialog reads it. -->
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>**/app.properties</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>false</filtering>
+        <excludes>
+          <exclude>**/app.properties</exclude>
+        </excludes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
